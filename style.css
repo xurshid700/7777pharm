@@ -1,0 +1,48 @@
+:root{color-scheme:light;--teal:#07727f;--deep:#06323b;--red:#d9284a;--sun:#ffd35c;--mist:#dff3f2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--deep);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo,.tel{font-family:Unbounded,"Golos Text",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,3.7vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:600}
+p{margin:0;max-width:60ch}ul{list-style:none;margin:0;padding:0}a{color:inherit}
+header,section,footer{padding-inline:max(16px,calc((100vw - 1240px)/2),4vw)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff;display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;margin-right:auto}
+.logo svg{width:32px}
+nav{display:flex;gap:24px}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+button{font:inherit;cursor:pointer}
+#lang{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--deep);color:#fff}
+.hero{background:var(--teal);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,60px);align-items:end;overflow:hidden}
+.hero>div{align-self:center;padding-block:40px}
+.hero p{margin:20px 0 28px;font-size:18px}
+#shop{width:100%;display:block;overflow:visible}
+.tel{display:block;font-weight:800;font-size:clamp(24px,2.7vw,36px);text-decoration:none;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:12px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#b91b3a;border-color:#b91b3a}
+.line{background:none;border-color:#fff}.line:hover{background:#fff;border-color:#fff;color:var(--deep)}
+.goods,.branches{padding-block:clamp(48px,7vw,88px)}
+#goods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin-top:36px}
+#goods svg{width:100%;max-width:150px;display:block;margin-bottom:16px}
+#goods p{font-size:16px;margin-top:6px}
+.branches{background:var(--mist)}
+.top{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+#chips{display:flex;flex-wrap:wrap;gap:8px}
+#chips button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#fff;color:var(--deep)}
+#chips [aria-pressed=true]{background:var(--teal);color:#fff}
+#list{margin-top:32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+#list li{background:#fff;border-radius:16px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr auto;gap:8px 14px}
+#list li>p,#list li>div{grid-column:1/-1}
+#list strong{color:var(--red);font-weight:600;white-space:nowrap}
+#list .near{font-size:15px;color:#3f626a}
+#list a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:var(--teal);margin-right:18px;text-underline-offset:4px}
+.contact{background:var(--red);color:#fff;padding-block:clamp(44px,6vw,76px);display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:32px;align-items:center}
+.contact p{margin-top:14px}.contact .tel{margin-bottom:18px;font-size:clamp(25px,3.4vw,44px)}
+footer{background:var(--deep);color:#fff;padding-block:28px;display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;font-size:15px}
+@media(max-width:900px){#goods{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){nav{display:none}.hero{grid-template-columns:minmax(0,1fr);gap:0}.hero>div{padding-block:32px 8px}
+#goods{grid-template-columns:minmax(0,1fr);gap:20px}#goods li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 18px;align-items:center}#goods svg{margin:0;grid-row:span 2}#goods h3{align-self:end}#goods p{align-self:start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
