@@ -11,4 +11,4 @@ Yagona raqam o‘zgarsa, uni `index.html`, `app.js` va `7777-dorixona.vcf` da ha
 
 Logotip `index.html` boshida vektor ko‘rinishida (`#logo`), firma rangi `#1702cd`.
 
-Suratlar (`img/`): Pexels, bepul litsenziya. Farmasevtlar model suratlari, dorixona xodimlari emas.
+Suratlar (`img/`): Pexels, bepul litsenziya. 3D kapsulalar: `kapsula.js` (three.js, `vendor/`).

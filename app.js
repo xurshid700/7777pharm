@@ -27,19 +27,8 @@ const tel = t => 'tel:' + t.replace(/[^+\d]/g,'');
 let L = 0, cur = 0;
 try { if (localStorage.lang === 'ru') L = 1 } catch {}
 
-// ---------- Effektlar: shaffof kapsulalar va yorug'lik zarralari ----------
+// ---------- Effektlar: yorug'lik zarralari ----------
 {
-  const cap = (k,a,b,c) => `<svg viewBox="0 0 200 84"><defs>
-<linearGradient id="a${k}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>
-<linearGradient id="w${k}" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#dfe4ff"/><stop offset="1" stop-color="#8d98e0"/></linearGradient>
-<linearGradient id="h${k}" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-<path d="M42 4h62v76H42A38 38 0 0 1 42 4z" fill="url(#w${k})"/><path d="M98 2h60a40 40 0 0 1 0 80H98z" fill="url(#a${k})"/><path d="M98 2h5v80h-5z" fill="#000" opacity=".16"/>
-<rect x="30" y="11" width="138" height="17" rx="8.500" fill="url(#h${k})"/><path d="M40 72q60 7 120 0" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
-  // x%, y%, kenglik, burchak, xiralik, harakat vaqti, rang
-  const set = [[2,12,150,-28,0,9,0],[84,2,118,34,0,11,1],[93,58,168,-18,0,10,2],[-6,66,110,22,2,12,1],[20,-6,64,48,3,8,2],[101,96,60,-50,3,9,0],[108,24,60,15,4,13,0]];
-  const col = [['#ff9db0','#e3173e','#85001c'],['#b4c6ff','#3f62ff','#1220a0'],['#ffe9a3','#ffb400','#b06a00']];
-  $('caps').innerHTML = set.map(([x,y,w,r,bl,t,c],i) => `<i style="left:${x}%;top:${y}%;--w:${w}px;--r:${r}deg;--t:${t}s;--b:${bl}px;--z:${i%3+1}">${cap(i,...col[c])}</i>`).join('');
-
   const hero = $('hero'), cv = $('sky'), g = cv.getContext('2d'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let W, H, dots = [], seen = true;
   const size = () => { W = cv.width = hero.clientWidth; H = cv.height = hero.clientHeight;
@@ -55,7 +44,6 @@ try { if (localStorage.lang === 'ru') L = 1 } catch {}
   };
   const ro = new ResizeObserver(size); ro.observe(hero); size(); draw(0);
   const io = new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was && !calm) requestAnimationFrame(draw) }); io.observe(hero);
-  if (!calm && matchMedia('(hover:hover)').matches) hero.onpointermove = e => { $('caps').style.setProperty('--x', e.clientX/innerWidth - .5); $('caps').style.setProperty('--y', e.clientY/innerHeight - .5) };
 }
 
 const texts = [...document.querySelectorAll('[data-ru]')];
@@ -93,7 +81,7 @@ function show() {
 phone.onchange = show;
 $('list').onclick = e => { const b = e.target.closest('button'); if (b) { cur = +b.dataset.i; show(); const c = $('card'); c.style.animation = 'none'; c.offsetWidth; c.style.animation = '' } };
 $('intro').onclick = () => $('intro').remove();
-$('intro').onanimationend = e => e.animationName === 'open' && $('intro').remove();
+$('intro').onanimationend = e => e.animationName === 'fade' && $('intro').remove();
 $('lang').onclick = () => { L = 1 - L; try { localStorage.lang = L ? 'ru' : 'uz' } catch {} render() };
 $('copy').onclick = async () => {
   let ok = true; try { await navigator.clipboard.writeText(main) } catch { ok = false }
