@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://7777pharm.uz/">
 <meta property="og:title" content="7777 Dorixonalar tarmog‘i">
-<meta property="og:description" content="Toshkentdagi 12 filial va yagona ma’lumotnoma: +998 55 503 03 03">
+<meta property="og:description" content="Toshkentdagi filiallar va yagona ma’lumotnoma: +998 55 503 03 03">
 <meta property="og:image" content="https://7777pharm.uz/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,38 +25,35 @@
 <header>
   <a class="logo" href="#top" aria-label="7777"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fff"/><path d="M12 6h8v6h6v8h-6v6h-8v-6H6v-8h6z" fill="#d9284a"/></svg>7777</a>
   <nav>
-    <a href="#assortiment" data-ru="Ассортимент">Assortiment</a>
     <a href="#filiallar" data-ru="Филиалы">Filiallar</a>
+    <a href="#assortiment" data-ru="Ассортимент">Assortiment</a>
     <a href="#aloqa" data-ru="Контакты">Aloqa</a>
   </nav>
   <button id="lang" type="button" aria-label="Русский язык">Русский</button>
 </header>
 
 <main id="top">
+<div class="intro" id="intro" aria-hidden="true"><svg class="mark" viewBox="0 0 520 130" role="img" aria-label="7777"><g class="x"><path d="M42 18h36v29h29v36H78v29H42V83H13V47h29z"/></g><g class="s" style="--i:0"><path transform="translate(140 18)" d="M0 0h88v24L48 94H16L54 26H0z"/></g><g class="s" style="--i:1"><path transform="translate(234 18)" d="M0 0h88v24L48 94H16L54 26H0z"/></g><g class="s" style="--i:2"><path transform="translate(328 18)" d="M0 0h88v24L48 94H16L54 26H0z"/></g><g class="s" style="--i:3"><path transform="translate(422 18)" d="M0 0h88v24L48 94H16L54 26H0z"/></g></svg></div>
 <section class="hero">
-  <div>
-    <h1 data-ru="Сеть аптек 7777 в Ташкенте">Toshkentdagi 7777 dorixonalar tarmog‘i</h1>
-    <p data-ru="Нужное лекарство ищите в ближайшем филиале. Наличие и цену уточните по единому номеру.">Kerakli dorini yaqin filialdan toping. Bor-yo‘qligi va narxini yagona raqamdan so‘rang.</p>
-    <a class="tel" href="tel:+998555030303">+998 55 503 03 03</a>
-    <div class="acts">
-      <a class="btn" href="#filiallar" data-ru="Найти филиал">Filialni topish</a>
-      <a class="btn line" href="7777-dorixona.vcf" download data-ru="Сохранить контакт">Kontaktni saqlash</a>
-    </div>
+  <div class="stage">
+    <div class="orbit" id="orbit" aria-hidden="true"></div>
+    <h1><svg class="mark" viewBox="0 0 520 130" role="img" aria-label="7777"><g class="x"><path d="M42 18h36v29h29v36H78v29H42V83H13V47h29z"/></g><g class="s" style="--i:0"><path transform="translate(140 18)" d="M0 0h88v24L48 94H16L54 26H0z"/></g><g class="s" style="--i:1"><path transform="translate(234 18)" d="M0 0h88v24L48 94H16L54 26H0z"/></g><g class="s" style="--i:2"><path transform="translate(328 18)" d="M0 0h88v24L48 94H16L54 26H0z"/></g><g class="s" style="--i:3"><path transform="translate(422 18)" d="M0 0h88v24L48 94H16L54 26H0z"/></g></svg><span data-ru="Сеть аптек в Ташкенте">Toshkentdagi dorixonalar tarmog‘i</span></h1>
   </div>
-  <svg id="shop" viewBox="0 0 680 560" role="img" aria-label="7777 dorixonasi peshtaxtasi"></svg>
+  <div class="acts">
+    <a class="btn" href="#filiallar" data-ru="Выбрать аптеку">Dorixonani tanlash</a>
+    <a class="btn line" href="tel:+998555030303">+998 55 503 03 03</a>
+  </div>
+  <ul class="team" id="team"></ul>
+</section>
+
+<section class="branches" id="filiallar">
+  <h2 data-ru="Выберите аптеку в своём районе">Tumaningizdagi dorixonani tanlang</h2>
+  <div class="pick"><div id="list"></div><article id="card" aria-live="polite"></article></div>
 </section>
 
 <section class="goods" id="assortiment">
   <h2 data-ru="Что есть в аптеке">Dorixonada nimalar bor</h2>
   <ul id="goods"></ul>
-</section>
-
-<section class="branches" id="filiallar">
-  <div class="top">
-    <h2 data-ru="Филиалы">Filiallar</h2>
-    <div id="chips" role="group" aria-label="Tuman"></div>
-  </div>
-  <ul id="list"></ul>
 </section>
 
 <section class="contact" id="aloqa">
@@ -66,8 +63,18 @@
   </div>
   <div>
     <a class="tel" href="tel:+998555030303">+998 55 503 03 03</a>
+    <a class="btn line" href="7777-dorixona.vcf" download data-ru="Сохранить контакт">Kontaktni saqlash</a>
     <button class="btn line" id="copy" type="button" data-ru="Скопировать номер">Raqamni nusxalash</button>
   </div>
+</section>
+
+<section class="wish">
+  <div>
+    <h2 data-ru="Будьте здоровы!">Doimo sog‘ bo‘ling!</h2>
+    <p data-ru="Желаем вам и вашей семье крепкого здоровья, долгих лет и мира в доме.">Sizga va oilangizga mustahkam sog‘liq, uzoq umr va xonadoningizga tinchlik tilaymiz.</p>
+    <p class="sign" data-ru="Коллектив аптек 7777">7777 dorixonalari jamoasi</p>
+  </div>
+  <svg id="shop" viewBox="0 0 680 560" role="img" aria-label="7777"></svg>
 </section>
 </main>
 
