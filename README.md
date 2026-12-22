@@ -3,12 +3,11 @@
 7777 dorixonalar tarmog‘ining vizitka sayti (7777pharm.uz). O‘zbek va rus tillarida, yig‘ish bosqichi yo‘q.
 
 - `index.html` – matnlar (ruschasi `data-ru` ichida)
-- `app.js` – filiallar ro‘yxati (`branches`), yagona raqam (`main`), assortiment
+- `app.js` – filiallar ro‘yxati (`branches`: manzil, xarita nuqtasi, telefon), ish vaqti (`hours`), assortiment
 - `style.css` – ranglar va joylashuv
-- `7777-dorixona.vcf` – «Kontaktni saqlash» fayli
 
-Yagona raqam o‘zgarsa, uni `index.html`, `app.js` va `7777-dorixona.vcf` da ham yangilang.
+Umumiy raqam sahifada ko‘rinmaydi, u `index.html` boshidagi tavsifda va `app.js` dagi `main` da turibdi.
 
 Logotip `index.html` boshida vektor ko‘rinishida (`#logo`), firma rangi `#1702cd`.
 
-Suratlar (`img/`): Pexels, bepul litsenziya. 3D kapsulalar: `kapsula.js` (three.js, `vendor/`).
+Suratlar (`img/`): Pexels, bepul litsenziya. Uchta afzallik kartasidagi bannerlar firmaniki (`-kv` – telefon uchun kvadrat). 3D kapsulalar: `kapsula.js` (three.js, `vendor/`).

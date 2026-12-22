@@ -1,18 +1,23 @@
 {
-// ---------- FILIALLAR: manzil, shahobcha raqami (no), mo'ljal (m), ish vaqti (h) va telefonni (t) shu yerda o'zgartiring ----------
+// ---------- FILIALLAR: no - raqami, r - hudud (0 Toshkent, 1 Navoiy), d - tuman, a - manzil, g - xaritadagi nuqta, t - telefon (bo'lmasa umumiy ma'lumotnoma chiqadi) ----------
+const hours = '08:00–23:50';
+const regions = [['Toshkent shahri filiallari','Филиалы в Ташкенте'], ['Navoiy viloyati filiallari','Филиалы в Навоийской области']];
 const branches = [
-  {no:6, n:['Aviasozlar','Авиасозлар'], d:['Yashnobod','Яшнабад'], a:['6-Birlashgan tor ko‘chasi, 3','пр-д 6-й Бирлашган, 3'], m:['«Antey» do‘koni, 4-shahar shifoxonasi','магазин «Антей», горбольница №4'], h:'08:00–23:00'},
-  {no:1, n:['Lisunova-2','Лисунова-2'], d:['Yashnobod','Яшнабад'], a:['Aviasozlar-2 mavzesi, Aviasozlar ko‘chasi, 41','м-в Авиасозлар-2, ул. Авиасозлар, 41'], m:['«Aviasozlar» buyum bozori, 165-bog‘cha','вещевой рынок «Авиасозлар», детсад №165'], h:'08:00–22:00', t:'+998 71 294 43 44'},
-  {no:2, n:['Lisunova-4','Лисунова-4'], d:['Yashnobod','Яшнабад'], a:['Birlashgan ko‘chasi, 53','ул. Бирлашган, 53'], m:['«Antey» do‘koni, 4-shahar shifoxonasi','магазин «Антей», горбольница №4'], h:'08:00–24:00'},
-  {no:3, n:['Qorasuv-1','Карасу-1'], d:['Mirzo Ulug‘bek','Мирзо-Улугбек'], a:['Qorasuv-1 mavzesi, Gulsaroy ko‘chasi, 62','м-в Карасу-1, ул. Гульсарой, 62'], m:['Qorasuv dehqon bozori','базар «Корасу»'], h:'08:00–24:00'},
-  {n:['Qorasuv-2','Карасу-2'], d:['Mirzo Ulug‘bek','Мирзо-Улугбек'], a:['Qorasuv-2 mavzesi, Mingbuloq ko‘chasi, 36A','м-в Карасу-2, ул. Мингбулак, 36А'], m:['«Korzinka» supermarketi','супермаркет «Корзинка»'], h:'08:00–23:00'},
-  {n:['Chilonzor-1','Чиланзар-1'], d:['Chilonzor','Чиланзар'], a:['Chilonzor-1 mavzesi, Chilonzor ko‘chasi, 59','кв-л Чиланзар-1, ул. Чиланзарская, 59'], m:['212-bog‘cha','детсад №212'], h:'09:00–18:00'},
-  {no:7, n:['Chilonzor-6','Чиланзар-6'], d:['Chilonzor','Чиланзар'], a:['Chilonzor-6 mavzesi, Cho‘ponota ko‘chasi, 44/38','кв-л Чиланзар-6, ул. Чапаната, 44/38'], m:['Operetta teatri, 285-bog‘cha','Театр оперетты, детсад №285'], h:'08:00–23:00'},
-  {no:4, n:['Shirin','Ширин'], d:['Uchtepa','Учтепа'], a:['Chilonzor-23 mavzesi, Lutfiy ko‘chasi, 42','кв-л Чиланзар-23, ул. Лутфи, 42'], m:['Shirin chorrahasi','перекресток Ширин'], h:'08:00–22:00', t:'+998 71 271 54 47'},
-  {n:['Globus Mall','Глобус Молл'], d:['Uchtepa','Учтепа'], a:['Zargarlik ko‘chasi, 10A/2','ул. Заргарлик, 10А/2'], m:['«Gavhar» restorani','ресторан «Гавхар»'], h:'08:00–23:00'},
-  {no:8, n:['Yunusobod-15','Юнусабад-15'], d:['Yunusobod','Юнусабад'], a:['Yunusobod-15 mavzesi, Yunus ota ko‘chasi','кв-л Юнусабад-15, ул. Юнус-Ота'], m:['«Toshkent» savdo markazi, «Bahor» restorani','ТЦ «Ташкент», ресторан «Бахор»'], h:'08:00–22:00', t:'+998 71 223 66 55'},
-  {n:['Beltepa','Белтепа'], d:['Olmazor','Алмазар'], a:['Beltepa mavzesi, Farobiy ko‘chasi, 29','м-в Белтепа, ул. Фароби, 29'], m:['«Ko‘k-Saroy» diagnostika markazi','диагностический центр «Ko‘k-Saroy»'], h:'09:00–18:00'},
-  {n:['Ko‘kcha Darvoza','Кукча Дарвоза'], d:['Shayxontohur','Шайхонтохур'], a:['Ko‘kcha Darvoza ko‘chasi, 11/2','ул. Кукча Дарвоза, 11/2'], m:['1-shahar shifoxonasi','горбольница №1'], h:'08:00–23:00'}
+  {no:1, r:0, d:['Yashnobod tumani', 'Яшнабадский район'], a:['2-Aviasozlar dahasi, 41-uy, 200-xonadon', 'массив Авиасозлар-2, дом 41, кв. 200'], g:'41.285515,69.346690', t:'+998 71 294 43 44'},
+  {no:2, r:0, d:['Yashnobod tumani', 'Яшнабадский район'], a:['Birlashgan ko‘chasi, 53-uy', 'ул. Бирлашган, дом 53'], g:'41.289010,69.346968', t:'+998 71 296 43 03'},
+  {no:3, r:0, d:['Mirzo Ulug‘bek tumani', 'Мирзо-Улугбекский район'], a:['Sultoniya MFY, Gulsara ko‘chasi, 69', 'махалля Султония, ул. Гульсара, 69'], g:'41.334961,69.370448', t:'+998 71 265 53 16'},
+  {no:4, r:0, d:['Uchtepa tumani', 'Учтепинский район'], a:['23-mavze, 42-uy', '23-й квартал, дом 42'], g:'41.282484,69.181192', t:'+998 71 271 54 47'},
+  {no:5, r:0, d:['Chilonzor tumani', 'Чиланзарский район'], a:['Katta Chilonzor-1 MFY, 1-mavze, 59-uy, 2-xonadon', 'махалля Катта Чиланзар-1, 1-й квартал, дом 59, кв. 2'], g:'41.285005,69.225975', t:'+998 71 277 99 92'},
+  {no:6, r:0, d:['Yashnobod tumani', 'Яшнабадский район'], a:['Birlashgan 6-tor ko‘chasi, 3-uy', '6-й проезд Бирлашган, дом 3'], g:'41.288725,69.348014', t:'+998 71 296 61 90'},
+  {no:7, r:0, d:['Shayxontohur tumani', 'Шайхантахурский район'], a:['Sarxumdon MFY, Qoratosh mavzesi, 10-uy', 'махалля Сархумдон, массив Караташ, дом 10'], g:'41.322304,69.219664', t:'+998 95 196 77 00'},
+  {no:8, r:0, d:['Yunusobod tumani', 'Юнусабадский район'], a:['O‘zbekiston Mustaqilligi MFY, 15-mavze, 49-A uy', 'махалля Узбекистон Мустакиллиги, 15-й квартал, дом 49А'], g:'41.374434,69.305526', t:'+998 71 223 66 55'},
+  {no:9, r:0, d:['Olmazor tumani', 'Алмазарский район'], a:['Shifokorlar MFY, Farobiy ko‘chasi, 504-uy', 'махалля Шифокорлар, ул. Фароби, дом 504'], g:'41.348623,69.174128', t:'+998 95 170 99 00'},
+  {no:10, r:0, d:['Shayxontohur tumani', 'Шайхантахурский район'], a:['Farobiy ko‘chasi, 29-uy', 'ул. Фароби, дом 29'], g:'41.348413,69.174752', t:'+998 95 195 17 70'},
+  {no:11, r:0, d:['Shayxontohur tumani', 'Шайхантахурский район'], a:['Beltepa MFY, Farobiy ko‘chasi, 25-uy', 'махалля Белтепа, ул. Фароби, дом 25'], g:'41.348363,69.173387', t:'+998 95 198 11 00'},
+  {no:12, r:0, d:['Mirzo Ulug‘bek tumani', 'Мирзо-Улугбекский район'], a:['Shukur Burxonov MFY, Qorasuv-2 dahasi, 18-A uy', 'махалля Шукур Бурханов, массив Карасу-2, дом 18А'], g:'41.331473,69.365225', t:'+998 77 018 12 00'},
+  {no:13, r:1, d:['Karmana tumani', 'Карманинский район'], a:['Mirsaid Baxrom MFY, Toshkent ko‘chasi, 10-A uy', 'махалля Мирсаид Бахром, ул. Ташкентская, дом 10А'], g:'40.147222,65.356881', t:'+998 70 012 13 00'},
+  {no:14, r:1, d:['Navoiy shahri', 'город Навои'], a:['4A-daha, I. Karimov ko‘chasi, 56-uy, G-blok', 'микрорайон 4А, ул. И. Каримова, дом 56, блок Г'], g:'40.092433,65.380199', t:'+998 70 015 14 00'},
+  {no:15, r:0, d:['Uchtepa tumani', 'Учтепинский район'], a:['Shirin MFY, Shayxzoda ko‘chasi, 1-uy', 'махалля Ширин, ул. Шайхзода, дом 1'], g:'41.271855,69.178631', t:'+998 70 017 16 00'}
 ];
 const main = '+998 55 503 03 03';
 const goods = [
@@ -25,6 +30,7 @@ const goods = [
 const $ = id => document.getElementById(id);
 const tel = t => 'tel:' + t.replace(/[^+\d]/g,'');
 let L = 0, cur = 0;
+const name = b => L ? `Филиал №${b.no}` : `${b.no}-filial`;
 try { if (localStorage.lang === 'ru') L = 1 } catch {}
 
 // ---------- Effektlar: yorug'lik zarralari ----------
@@ -56,9 +62,13 @@ function render() {
   $('lang').textContent = L ? 'O‘zbekcha' : 'Русский';
   $('lang').setAttribute('aria-label', L ? 'O‘zbek tili' : 'Русский язык');
   $('goods').innerHTML = goods.map(g => `<li><img src="img/${g[2]}.webp" width="560" height="700" loading="lazy" alt=""><div><h3>${g[0][L]}</h3><p>${g[1][L]}</p></div></li>`).join('');
-  const ds = [...new Map(branches.map(b => [b.d[0], b.d[L]]))];
   document.querySelector('.pick').append($('card'));
-  $('list').innerHTML = ds.map(([k,v]) => `<div><h3>${v}${L?'ский район':' tumani'}</h3>${branches.map((b,i) => b.d[0]===k ? `<button type="button" data-i="${i}" aria-pressed="${i===cur}">${b.n[L]}${b.no ? `, №${b.no}` : ''}</button>` : '').join('')}</div>`).join('');
+  $('card').hidden = !branches.length;
+  if (!branches.length) {
+    $('list').innerHTML = `<p class="none">${L ? 'Список аптек обновляется. Справочная' : 'Dorixonalar ro‘yxati yangilanmoqda. Ma’lumotnoma'}: <a href="${tel(main)}">${main}</a></p>`;
+    return;
+  }
+  $('list').innerHTML = regions.map((g,r) => `<div><h3>${g[L]}</h3>${branches.map((b,i) => b.r===r ? `<button type="button" data-i="${i}" aria-pressed="${i===cur}"><b>${name(b)}, ${b.d[L]}</b>${b.a[L].replace(/[^\s,]*-[^\s,]+/g,'<span>$&</span>')}</button>` : '').join('')}</div>`).join('');
   show();
 }
 const phone = matchMedia('(max-width:820px)');
@@ -68,26 +78,21 @@ function isOpen(h) {
   return H*60+M >= a && H*60+M < b;
 }
 function show() {
-  const b = branches[cur], t = b.t || main, open = isOpen(b.h), q = encodeURIComponent('Ташкент, ' + b.a[1]);
-  const w = L ? ['Аптека','Адрес','Ориентир','Режим работы, ежедневно','Телефон','Позвонить','Открыть на карте','Сейчас открыто','Сейчас закрыто','район','-я аптека сети']
-              : ['Dorixona','Manzil','Mo‘ljal','Ish tartibi, har kuni','Telefon','Qo‘ng‘iroq qilish','Xaritada ochish','Hozir ochiq','Hozir yopiq','tumani','-shahobcha'];
+  const b = branches[cur], t = b.t || main, open = isOpen(hours);
+  const w = L ? ['Адрес','Режим работы, ежедневно',b.t ? 'Телефон' : 'Справочная','Позвонить','Открыть на карте','Сейчас открыто','Сейчас закрыто']
+              : ['Manzil','Ish tartibi, har kuni',b.t ? 'Telefon' : 'Ma’lumotnoma','Qo‘ng‘iroq qilish','Xaritada ochish','Hozir ochiq','Hozir yopiq'];
   document.querySelectorAll('#list button').forEach(e => e.setAttribute('aria-pressed', +e.dataset.i === cur));
   const card = $('card');
-  card.innerHTML = `<header><h3>${b.n[L]}</h3><p>${b.no ? b.no + w[10] + ', ' : ''}${b.d[L]}${L?'ский':''} ${w[9]}</p></header>
-<dl><div><dt>${w[1]}</dt><dd>${b.a[L]}</dd></div><div><dt>${w[2]}</dt><dd>${b.m[L]}</dd></div><div><dt>${w[3]}</dt><dd>${b.h}<span class="st${open?'':' off'}">${open?w[7]:w[8]}</span></dd></div><div><dt>${w[4]}</dt><dd>${t}</dd></div></dl>
-<div class="go"><a class="btn" href="${tel(t)}">${w[5]}</a><a class="btn line" href="https://yandex.uz/maps/?text=${q}" target="_blank" rel="noopener">${w[6]}</a></div>`;
+  card.innerHTML = `<header><h3>${name(b)}</h3><p>${b.r ? (L?'Навоийская область, ':'Navoiy viloyati filiali, ') : (L?'Ташкент, ':'Toshkent shahri, ')}${b.d[L]}</p></header>
+<dl><div><dt>${w[0]}</dt><dd>${b.a[L]}</dd></div><div><dt>${w[1]}</dt><dd>${hours}<span class="st${open?'':' off'}">${open?w[5]:w[6]}</span></dd></div><div><dt>${w[2]}</dt><dd>${t}</dd></div></dl>
+<div class="go"><a class="btn" href="${tel(t)}">${w[3]}</a><a class="btn line" href="https://maps.google.com/maps?q=${b.g}&ll=${b.g}&z=16" target="_blank" rel="noopener">${w[4]}</a></div>`;
   if (phone.matches) document.querySelector(`#list [data-i="${cur}"]`).after(card); else document.querySelector('.pick').append(card);
 }
-phone.onchange = show;
+phone.onchange = () => branches.length && show();
 $('list').onclick = e => { const b = e.target.closest('button'); if (b) { cur = +b.dataset.i; show(); const c = $('card'); c.style.animation = 'none'; c.offsetWidth; c.style.animation = '' } };
 $('intro').onclick = () => $('intro').remove();
 $('intro').onanimationend = e => e.animationName === 'fade' && $('intro').remove();
 $('lang').onclick = () => { L = 1 - L; try { localStorage.lang = L ? 'ru' : 'uz' } catch {} render() };
-$('copy').onclick = async () => {
-  let ok = true; try { await navigator.clipboard.writeText(main) } catch { ok = false }
-  $('copy').textContent = ok ? (L ? 'Номер скопирован' : 'Nusxalandi') : main;
-  setTimeout(() => $('copy').textContent = $('copy').dataset[L ? 'ru' : 'uz'], 2000);
-};
 $('year').textContent = new Date().getFullYear();
 
 render();
