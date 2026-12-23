@@ -15,8 +15,11 @@ header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;display
 nav{display:flex;gap:24px}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}
 button{font:inherit;cursor:pointer}
 .find{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:var(--sun);color:var(--deep);font-weight:700;text-decoration:none;white-space:nowrap}.find:hover{background:#ffe08f}.find svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
-@media(max-width:400px){.find span{display:none}.find{padding:0 12px}}
 #lang{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--deep);color:#fff}
+header>*,.find svg,.logo svg{flex:none}.find{justify-content:center;line-height:1}.find,#lang{white-space:nowrap}
+@media(max-width:960px){header{gap:14px}nav{gap:14px}}
+@media(max-width:760px){nav{display:none}}@media(max-width:900px){[lang=ru] nav{display:none}}
+@media(max-width:530px){.find{width:44px;padding:0}.find span{display:none}}
 .tel{display:block;font-weight:800;font-size:clamp(24px,2.7vw,36px);text-decoration:none;white-space:nowrap}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:12px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:600;text-decoration:none}
