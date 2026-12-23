@@ -12,13 +12,17 @@ header,section,footer{padding-inline:max(16px,calc((100vw - 1240px)/2),4vw)}
 header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;display:flex;align-items:center;gap:24px;height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;margin-right:auto}
 .logo svg{width:136px;fill:#fff;display:block}
-nav{display:flex;gap:24px}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+nav{display:flex;gap:8px}nav a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px 0 13px;border:1.5px solid #ffffff59;border-radius:99px;background:#ffffff1a;line-height:1;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}nav a:hover{background:#fff;color:var(--blue)}
+nav svg{width:21px;height:21px;flex:none;fill:none;stroke:var(--sun);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}nav a:hover svg{stroke:var(--red)}
 button{font:inherit;cursor:pointer}
 .find{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:var(--sun);color:var(--deep);font-weight:700;text-decoration:none;white-space:nowrap}.find:hover{background:#ffe08f}.find svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 #lang{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--deep);color:#fff}
-header>*,.find svg,.logo svg{flex:none}.find{justify-content:center;line-height:1}.find,#lang{white-space:nowrap}
-@media(max-width:1000px){header{gap:14px}nav{gap:14px}}
-@media(max-width:780px){nav{display:none}}@media(max-width:900px){[lang=ru] nav{display:none}}
+header>*,.find svg,.logo svg{flex:none}.find,#lang{border-radius:99px}.find{justify-content:center;line-height:1}.find,#lang{white-space:nowrap}
+@media(max-width:1140px){header{gap:14px}}
+/* joy torayganda menyuda faqat belgilar qoladi, keyin menyu yashirinadi */
+@media(max-width:950px){header:has(.find) nav a{width:44px;padding:0}header:has(.find) nav span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:1090px){[lang=ru] header:has(.find) nav a{width:44px;padding:0}[lang=ru] header:has(.find) nav span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:760px){nav{display:none}}
 @media(max-width:570px){.find{width:44px;padding:0}.find span{display:none}}
 .tel{display:block;font-weight:800;font-size:clamp(24px,2.7vw,36px);text-decoration:none;white-space:nowrap}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
@@ -111,7 +115,7 @@ footer{background:var(--deep);color:#fff;padding-block:28px;display:flex;flex-wr
 .hero .line{background:var(--blue)}.hero .line:hover{background:#fff}
 /* tepa qism: oq chiziq, kattaroq logo (har 6 soniyada: toj ko'tariladi, 7 lar navbat bilan sakraydi, PHARM dan nur o'tadi) */
 body>header{height:84px;border-bottom:3px solid #fff}.logo svg{width:204px;overflow:visible}
-@media(max-width:1000px){.logo svg{width:166px}}@media(max-width:640px){body>header{height:70px}}@media(max-width:400px){header:has(.find){gap:10px}header:has(.find) .logo svg{width:138px}}
+@media(max-width:1140px){.logo svg{width:166px}}@media(max-width:640px){body>header{height:70px}}@media(max-width:400px){header:has(.find){gap:10px}header:has(.find) .logo svg{width:138px}}
 @media(prefers-reduced-motion:no-preference){
 .logo .toj{animation:toj 6s infinite}.logo .y{animation:sakra 6s calc(var(--i)*.14s) infinite}.logo .nur{fill:url(#shine)}
 }
