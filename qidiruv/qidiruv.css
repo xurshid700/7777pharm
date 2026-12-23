@@ -41,11 +41,3 @@ mark{background:#fff0a8;color:inherit;border-radius:3px;padding:0 1px}
 .taklif{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.taklif button{min-height:42px;padding:0 14px;border:2px solid #d7dbf3;border-radius:99px;background:#fff;color:var(--deep);font-weight:600}
 footer{padding-top:24px;padding-bottom:30px}footer p+p{margin-top:8px}
 @media(max-width:640px){.var{padding:11px 14px;gap:12px}.var b{font-size:16px}.var .nr b{font-size:15px}.var small{font-size:13px}.top{padding-top:28px}#q{height:58px;font-size:18px;padding-left:52px}#f svg{left:16px}.dori{padding:16px 14px 6px}.fl li{grid-template-columns:minmax(0,1fr)}.fl .son{text-align:left;display:flex;gap:10px;align-items:center}.fl .son b{display:inline}#vaqt{margin-left:0;width:100%}}
-/* tepa qism: oq chiziq, kattaroq logo (har 6 soniyada: toj ko'tariladi, 7 lar navbat bilan sakraydi, PHARM dan nur o'tadi) */
-header{height:84px;border-bottom:3px solid #fff}.logo svg{width:204px;overflow:visible}
-@media(max-width:640px){header{height:70px}.logo svg{width:166px}}
-@media(prefers-reduced-motion:no-preference){
-.logo .toj{animation:toj 6s infinite}.logo .y{animation:sakra 6s calc(var(--i)*.14s) infinite}.logo .nur{fill:url(#shine)}
-}
-@keyframes sakra{0%,15%,to{transform:none;animation-timing-function:cubic-bezier(.3,0,.3,1)}5%{transform:translateY(-52px);animation-timing-function:cubic-bezier(.6,0,.8,.6)}9.5%{transform:none;animation-timing-function:ease-out}12%{transform:translateY(-12px)}}
-@keyframes toj{0%,22%,to{transform:none}7%,14%{transform:translateY(-58px)}18%{transform:translateY(8px)}}
