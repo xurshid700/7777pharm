@@ -46,9 +46,9 @@ function qidir(q) {
 }
 /* --- ko'rsatish --- */
 function sonYozuv(q) {
-  if (q > D.c) return `<span class="q kop">${T(D.c + ' tadan ko‘p', 'больше ' + D.c + ' шт.')}</span>`;
+  if (q > D.c) return `<span class="q kop">${T('Qoldiq: ' + D.c + ' tadan ko‘p', 'Остаток: больше ' + D.c + ' шт.')}</span>`;
   const t = (+q.toFixed(3)).toString().replace('.', ',');
-  return `<span class="q oz">${T(t + ' ta', t + ' шт.')}</span>`;
+  return `<span class="q oz">${T('Qoldiq: ' + t + ' ta', 'Остаток: ' + t + ' шт.')}</span>`;
 }
 function belgila(nom, q) {
   const qt = norm(q).split(' ').filter(t => t.length > 1 && !/^\d/.test(t)); if (!qt.length) return esc(nom);
