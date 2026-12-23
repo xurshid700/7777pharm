@@ -100,7 +100,7 @@ function oqi() {
 function tanla(it) {
   tan = it; clearTimeout(tm); manzil(true); chiz();
   const h = document.querySelector('.dori h2'); h.focus({preventScroll: true});
-  scrollTo({top: $('orqa').closest('section').offsetTop - 64, behavior: 'smooth'});
+  scrollTo({top: $('orqa').closest('section').offsetTop - document.querySelector('header').offsetHeight, behavior: 'smooth'});
 }
 function vaqtYoz() {
   if (!D) return;
